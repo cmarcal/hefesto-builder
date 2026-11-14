@@ -1,0 +1,12 @@
+{
+  "name": "hefesto",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hefesto: from task to opened PR, as a set of AI skills.",
+  "scripts": {
+    "diagram": "node docs/images/generate-architecture.cjs"
+  },
+  "devDependencies": {
+    "roughjs": "^4.6.6"
+  }
+}
