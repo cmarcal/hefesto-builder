@@ -2,13 +2,14 @@
 
 Skills follow the [open agent skills](https://github.com/vercel-labs/skills)
 format (one `SKILL.md` per folder), so they work with Claude Code, Cursor,
-Codex, Gemini CLI, OpenCode, and
+Codex, Gemini CLI, Antigravity, OpenCode, and
 [70+ other tools](https://github.com/vercel-labs/skills#supported-agents)
 automatically.
 
 
 ## Prerequisites
 
+- Node.js 22.20 or newer for the `skills` CLI (older versions fail with a `node:zlib` `crc32` error). Without it, use the manual install below.
 - `git` and the [`gh` CLI](https://cli.github.com/), authenticated.
 - If the repo is private, make sure you can already clone it. The `skills` CLI
   uses your existing git credentials (normal git credentials, then
@@ -50,6 +51,23 @@ clone:
 
 Don't combine the plugin with a `skills add` install unless you want each skill
 twice.
+
+## Antigravity
+
+Antigravity reads skills from `<repo>/.agents/skills/` (project) and
+`~/.gemini/config/skills/` (global). The `skills` CLI knows both paths:
+
+```bash
+# Project install (Antigravity agents in this repo can use the skills)
+npx skills add cmarcal/hefesto-builder --agent antigravity
+
+# Global install, available in every workspace
+npx skills add cmarcal/hefesto-builder --agent antigravity --global
+```
+
+Restart Antigravity, then run **`/hefesto-setup`** once per repo. The protected-git
+guard hook is Claude Code/OpenCode specific, so in Antigravity rely on its own
+terminal-command approval policy instead.
 
 ## OpenCode
 
@@ -124,6 +142,8 @@ git clone git@github.com:cmarcal/hefesto-builder.git ~/hefesto-builder
 | **Cursor** | `<repo>/.cursor/rules/` |
 | **Codex** | `<repo>/.codex/` |
 | **Gemini CLI** | `<repo>/.gemini/` |
+| **Antigravity** (project) | `<repo>/.agents/skills/` |
+| **Antigravity** (global) | `~/.gemini/config/skills/` |
 | **OpenCode** | `<repo>/.opencode/skills/` |
 
 ```bash
